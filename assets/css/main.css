@@ -1200,13 +1200,29 @@ main {
   position: relative;
   z-index: 1;
 }
-.flows .air {
+.flows body {
+  position: relative;
+}
+.flows .sky {
   position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+.flows .air {
+  position: -webkit-sticky;
+  position: sticky;
+  inset: auto;
+  top: 0;
+  height: 0;
+  z-index: auto;
+}
+.flows .air canvas {
   inset: 38vh 0 auto;
   top: 38lvh;
   height: 82.67vh;
   height: 82.67lvh;
-  will-change: transform;
 }
 @media (max-width: 768px), (pointer: coarse) {
   .top {
