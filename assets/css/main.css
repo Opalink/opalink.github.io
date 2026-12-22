@@ -1203,6 +1203,10 @@ main {
 .flows body {
   position: relative;
 }
+.inapp,
+.inapp body {
+  overscroll-behavior-y: none;
+}
 .flows .sky {
   position: absolute;
   inset: 0;
