@@ -393,15 +393,12 @@ textarea {
   justify-content: space-between;
   align-items: center;
 }
-.top .link,
-.top .side {
-  transition: color 0.35s;
+.top nav {
+  transition: color 0.3s;
 }
 .top .link {
   pointer-events: auto;
-  transition:
-    color 0.35s,
-    transform 0.5s var(--ease);
+  transition: transform 0.5s var(--ease);
 }
 .top .light {
   color: #fff;
@@ -1203,8 +1200,8 @@ main {
 .flows body {
   position: relative;
 }
-.inapp,
-.inapp body {
+html,
+body {
   overscroll-behavior-y: none;
 }
 .flows .sky {
@@ -1261,5 +1258,25 @@ main {
   }
   .top .light {
     filter: drop-shadow(0 0 9px rgba(36, 18, 48, 0.5));
+  }
+}
+@property --s {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@media (max-width: 768px) {
+  .pile .card {
+    will-change: transform;
+  }
+  .how li {
+    will-change: opacity, filter;
+  }
+}
+@media (pointer: coarse) {
+  html,
+  body {
+    touch-action: pan-y;
+    overscroll-behavior: none;
   }
 }
