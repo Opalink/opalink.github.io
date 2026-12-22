@@ -15,7 +15,7 @@
   --ink: #170a20;
   --grey: #6a6470;
   --panel: #f4f2f5;
-  --m: 40px;
+  --m: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
   --g: 20px;
   --wide: 960px;
   --sec: 192px;
@@ -29,10 +29,10 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  background: #fff;
 }
 body {
   margin: 0;
-  background: #fff;
   color: var(--ink);
   font:
     400 14px/20px Inter,
@@ -525,7 +525,7 @@ a.card {
 }
 @media (max-width: 768px) {
   :root {
-    --m: 24px;
+    --m: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
     --g: 16px;
     --sec: 136px;
     --head: 40px;
@@ -1199,4 +1199,47 @@ a.card {
 main {
   position: relative;
   z-index: 1;
+}
+.flows .air {
+  position: absolute;
+  inset: 38vh 0 auto;
+  top: 38lvh;
+  height: 82.67vh;
+  height: 82.67lvh;
+  will-change: transform;
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .top {
+    inset: calc(32px + env(safe-area-inset-top)) var(--m) auto;
+    padding: 0;
+  }
+  .top::before {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .top {
+    top: calc(24px + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 768px) {
+  .end {
+    height: 140vh;
+    height: 140svh;
+    min-height: 760px;
+    background: #0b050f linear-gradient(#fff, #e0dbe2 8%, #9484d0 17%, #241a2a 34%, #110817 60%, #0b050f) 0
+      0/100% max(680px, 126vh) no-repeat;
+    background-size: 100% max(680px, 126svh);
+  }
+  .end > canvas {
+    bottom: auto;
+    height: 126vh;
+    height: 126svh;
+    min-height: 680px;
+    -webkit-mask: linear-gradient(#000 78%, transparent);
+    mask: linear-gradient(#000 78%, transparent);
+  }
+  .top .light {
+    filter: drop-shadow(0 0 9px rgba(36, 18, 48, 0.5));
+  }
 }
